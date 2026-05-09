@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mother's Day Surprise</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Dancing+Script:wght@500&family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Fredoka',sans-serif;
+}
+
+/* Container */
+
+.container{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    max-width:420px;
+}
+
+/* Title */
+
+h1{
+    font-family:'Pacifico',cursive;
+    color:#ff4d6d;
+    font-size:34px;
+    margin-bottom:10px;
+}
+
+/* Message */
+
+p{
+    font-family:'Dancing Script',cursive;
+    font-size:22px;
+    color:#555;
+}
+
+/* Buttons */
+
+button{
+    padding:12px 22px;
+    border:none;
+    border-radius:25px;
+    margin:8px;
+    font-size:16px;
+    cursor:pointer;
+    font-family:'Fredoka',sans-serif;
+    transition:0.3s;
+}
+
+/* Yes button */
+
+.yes{
+    background:#ff4d6d;
+    color:white;
+}
+
+.yes:hover{
+    background:#ff2f55;
+}
+
+/* No button */
+
+.no{
+    background:#ddd;
+}
+
+/* Surprise button */
+
+.next{
+    display:none;
+    margin-top:15px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.next:hover{
+    background:#ff2f55;
+}
+
+#message{
+    display:none;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Happy Mother's Day 💖</h1>
+
+<p>Do you want to see your surprise?</p>
+
+<button class="yes" onclick="showMessage()">YES OF COURSE</button>
+<button class="no" onclick="moveButton(this)">NO THANK YOU</button>
+
+<p id="message">Click below to see your surprise 🎁</p>
+
+<button class="next" id="nextBtn" onclick="goToPage2()">See Your Surprise</button>
+
+</div>
+
+<script>
+
+function showMessage(){
+    document.getElementById("message").style.display="block";
+    document.getElementById("nextBtn").style.display="inline-block";
+}
+
+function goToPage2(){
+    window.location.href="page2.html";
+}
+
+function moveButton(btn){
+    btn.style.position="absolute";
+    btn.style.left=Math.random()*80+"%";
+    btn.style.top=Math.random()*80+"%";
+}
+
+</script>
+
+</body>
+</html>

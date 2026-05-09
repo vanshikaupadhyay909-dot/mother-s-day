@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Mom 💖</title>
+
+<style>
+
+body{
+    text-align:center;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family: Arial;
+    color:white;
+    overflow:hidden;
+}
+
+h2{
+    margin-top:30px;
+    text-shadow:0 0 10px #ff4d6d;
+}
+
+/* Floating hearts */
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    animation:floatUp linear infinite;
+    opacity:0.7;
+}
+
+@keyframes floatUp{
+    0%{transform:translateY(0);opacity:1;}
+    100%{transform:translateY(-100vh);opacity:0;}
+}
+
+/* Media container */
+
+#viewer{
+    margin-top:40px;
+}
+
+.media{
+    width:300px;
+    border-radius:15px;
+    box-shadow:0 0 15px white;
+}
+
+</style>
+</head>
+
+<body>
+
+<h2>You Mean the World to Me 🌍</h2>
+<p>Here are some beautiful memories 💕</p>
+
+<div id="viewer"></div>
+
+<!-- 🎵 Background Music -->
+<audio id="music" autoplay loop>
+    <source src="mumma_song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* 💖 Floating hearts */
+
+for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤️";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+}
+
+
+/* 📸 Photos + Video list */
+
+const mediaList=[
+    {type:"img",src:"mummypic.jpeg"},
+    {type:"img",src:"Snapchat-1520305211.jpg"},
+    {type:"img",src:"Snapchat-1562847847.jpg"},
+    {type:"img",src:"mummypic2.jpeg"},
+    {type:"img",src:"IMG-20231102-WA0013.jpg"},
+];
+
+
+let index=0;
+const viewer=document.getElementById("viewer");
+
+function showNext(){
+
+    viewer.innerHTML="";
+
+    if(index>=mediaList.length){
+        index=0; // restart loop if you want
+    }
+
+    let item=mediaList[index];
+
+    let element;
+
+    if(item.type==="img"){
+        element=document.createElement("img");
+        element.src=item.src;
+        element.className="media";
+    }
+
+    if(item.type==="video"){
+        element=document.createElement("video");
+        element.src=item.src;
+        element.className="media";
+        element.autoplay=true;
+        element.muted=false;
+        element.controls=false;
+    }
+
+    viewer.appendChild(element);
+
+    index++;
+
+    setTimeout(showNext,2000); // change every 2 seconds
+}
+
+showNext();
+
+</script>
+
+</body>
+</html>
